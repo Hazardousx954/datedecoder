@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DateDecode (Unofficial Estimator)</title>
+<meta name="description" content="DateDecode — unofficial estimator for cigarette & nicotine pouch manufacturing codes">
+<meta name="theme-color" content="#2563eb">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DateDecode">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjIwMCIgeTI9IjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZERTA0NyIvPgo8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iI0ZCQUIzQyIvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGOTczMTYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjQ0IiBmaWxsPSJ1cmwoI2JnKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxMjE1MUIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5EYXRlRGVjb2RlPC90ZXh0Pgo8cmVjdCB4PSIzNSIgeT0iMTIyIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiMyREQ0QkYiLz4KPC9zdmc+Cg==">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjIwMCIgeTI9IjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZERTA0NyIvPgo8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iI0ZCQUIzQyIvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGOTczMTYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjQ0IiBmaWxsPSJ1cmwoI2JnKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxMjE1MUIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5EYXRlRGVjb2RlPC90ZXh0Pgo8cmVjdCB4PSIzNSIgeT0iMTIyIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiMyREQ0QkYiLz4KPC9zdmc+Cg==">
+<link rel="manifest" id="manifestLink">
+<script>
+(function(){
+  var ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjIwMCIgeTI9IjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZERTA0NyIvPgo8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iI0ZCQUIzQyIvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGOTczMTYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjQ0IiBmaWxsPSJ1cmwoI2JnKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMxMjE1MUIiIGxldHRlci1zcGFjaW5nPSItMC41Ij5EYXRlRGVjb2RlPC90ZXh0Pgo8cmVjdCB4PSIzNSIgeT0iMTIyIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiMyREQ0QkYiLz4KPC9zdmc+Cg==";
+  var scope = location.href.replace(/[^\/]*$/, '');
+  var manifest = {
+    name: "DateDecode",
+    short_name: "DateDecode",
+    description: "DateDecode — unofficial estimator for cigarette & nicotine pouch manufacturing codes",
+    start_url: location.href,
+    scope: scope,
+    id: scope,
+    display: "standalone",
+    background_color: "#f6f7f9",
+    theme_color: "#2563eb",
+    icons: [
+      { src: ICON, sizes: "any", type: "image/svg+xml", purpose: "any" }
+    ]
+  };
+  try {
+    var blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+    document.getElementById("manifestLink").setAttribute("href", URL.createObjectURL(blob));
+  } catch (e) { /* file:// or restricted context — manifest install just won't be offered */ }
+})();
+</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --ink: #12151b;
+    --ink-muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-ink: #ffffff;
+    --accent-ring: rgba(37, 99, 235, 0.18);
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1015;
+      --surface: #171a21;
+      --surface-2: #1f232b;
+      --ink: #e8eaed;
+      --ink-muted: #9aa0aa;
+      --border: #2a2e37;
+      --accent: #4b8dff;
+      --accent-hover: #6ba0ff;
+      --accent-ink: #0e1015;
+      --accent-ring: rgba(75, 141, 255, 0.22);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1015;
+    --surface: #171a21;
+    --surface-2: #1f232b;
+    --ink: #e8eaed;
+    --ink-muted: #9aa0aa;
+    --border: #2a2e37;
+    --accent: #4b8dff;
+    --accent-hover: #6ba0ff;
+    --accent-ink: #0e1015;
+    --accent-ring: rgba(75, 141, 255, 0.22);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --ink: #12151b;
+    --ink-muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-ink: #ffffff;
+    --accent-ring: rgba(37, 99, 235, 0.18);
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 56px 20px 64px;
+  }
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 36px;
+  }
+  .subtitle {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    margin: 0;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 18px 0 6px;
+  }
+  label:first-of-type { margin-top: 0; }
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+  input[type=number], input[type=text] {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+  }
+  select:focus-visible, input:focus-visible, button:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+  }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    margin-top: 14px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.15s ease;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: translateY(1px); }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    button:active { transform: none; }
+  }
+  #result {
+    display: none;
+  }
+  #result.active { display: block; }
+  .result-date {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+    letter-spacing: -0.01em;
+  }
+  .result-range {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .no-decode {
+    font-size: 0.95rem;
+  }
+  .disclaimer {
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    padding-top: 14px;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .disclaimer strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DateDecode</h1>
+    <div class="subtitle-row">
+      <p class="subtitle">Estimate the manufacture date from a cigarette or nicotine pouch code</p>
+      <span class="tag">Unofficial &middot; community-sourced</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <label for="brand">Product</label>
+    <select id="brand"></select>
+    <div id="brandNote" class="info-box"></div>
+
+    <div id="fields"></div>
+
+    <button id="calcBtn">Estimate</button>
+  </div>
+
+  <div class="card" id="result">
+    <div id="resultBody"></div>
+  </div>
+
+  <footer>Community-sourced estimates only &middot; verify with the manufacturer for anything that matters</footer>
+</div>
+
+<script>
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+// Skip-I letter scheme: A B C D E F G H J K L M -> Jan..Dec (12 letters, I omitted)
+const LETTER_MONTH = "ABCDEFGHJKLM";
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+// Formats using UTC fields explicitly — dates here are calendar dates with no
+// meaningful time-of-day, so we must not let the browser's local timezone
+// shift a UTC-midnight timestamp onto the previous/next day.
+function fmtDate(d){
+  return `${MONTHS_FULL[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+function dayOfYearToDate(year, doy){
+  const d = new Date(Date.UTC(year, 0, 1));
+  d.setUTCDate(d.getUTCDate() + (doy - 1));
+  return d;
+}
+
+// Strips everything but letters/digits and uppercases, so users can paste a
+// code with spaces, dashes, or lowercase letters exactly as printed.
+function cleanCode(raw){
+  return (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+// PM USA-style codes (e.g. "V05125A12"): optional leading letter, one throwaway
+// digit, then a year digit, then a 3-digit day-of-year.
+function parsePMUSACode(raw){
+  const code = cleanCode(raw);
+  const m = code.match(/^[A-Z]?\d(\d)(\d{3})/);
+  if (!m) return null;
+  return { yearDigit: Number(m[1]), doy: Number(m[2]) };
+}
+
+// RJR-style codes: a month letter (A-M, no I) immediately followed by a year digit,
+// found anywhere in the code (it sits next to the FSC marking on the pack).
+function parseLetterYearCode(raw){
+  const code = cleanCode(raw);
+  const m = code.match(/([A-HJ-M])(\d)/);
+  if (!m) return null;
+  return { letter: m[1], yearDigit: Number(m[2]) };
+}
+
+// Grizzly-style codes: month letter + year digit are the LAST two characters.
+function parseTrailingLetterYearCode(raw){
+  const code = cleanCode(raw);
+  if (code.length < 2) return null;
+  const m = code.slice(-2).match(/^([A-HJ-M])(\d)$/);
+  if (!m) return null;
+  return { letter: m[1], yearDigit: Number(m[2]) };
+}
+
+// Velo-style codes: a 5-digit run (YYDDD) somewhere in the code.
+function parseYYDOYCode(raw){
+  const code = cleanCode(raw);
+  const m = code.match(/(\d{2})(\d{3})/);
+  if (!m) return null;
+  return { yy: Number(m[1]), doy: Number(m[2]) };
+}
+
+// Given a single last-digit of year, find the most recent plausible calendar year
+// (current year or earlier, within a 10-year lookback) ending in that digit,
+// plus the decade-earlier alternative for transparency.
+function resolveYearFromLastDigit(digit){
+  const now = new Date().getUTCFullYear();
+  let best = null;
+  for (let y = now; y >= now - 10; y--){
+    if (y % 10 === digit){ best = y; break; }
+  }
+  const alt = best - 10;
+  return { best, alt };
+}
+
+function addMonths(date, months){
+  const d = new Date(date);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d;
+}
+
+// --- Brand definitions -------------------------------------------------
+
+const BRANDS = {
+  pmusa: {
+    label: "Marlboro / Parliament / Virginia Slims (Philip Morris USA / Altria)",
+    group: "Cigarettes",
+    confidence: "low",
+    confidenceLabel: "Low–Medium confidence",
+    note: "Code is laser-etched (small, faint) on the pack bottom, also on the carton. Community sources describe it as one digit = last digit of the year, followed by a 3-digit day-of-year (001–365), but sources disagree on exact digit positions within the full code — treat this as a rough guess.",
+    fields: [
+      { id: "code", label: "Manufacturing code", type: "text", placeholder: "e.g. V05125A12", hint: "Enter the whole code exactly as printed on the pack bottom." }
+    ],
+    decode(vals){
+      const parsed = parsePMUSACode(vals.code);
+      if (!parsed) return { error: "Couldn't find a year digit + day-of-year pattern in that code. Double-check it matches what's printed on the pack." };
+      const { best, alt } = resolveYearFromLastDigit(parsed.yearDigit);
+      const date = dayOfYearToDate(best, parsed.doy);
+      const altDate = dayOfYearToDate(alt, parsed.doy);
+      return {
+        date,
+        altDate,
+        shelfLifeNote: "Sources conflict on shelf life for PM USA cigarettes — some cite roughly 6 months, older references cite up to ~14 months. No official figure found.",
+        rangeMonths: [6, 14]
+      };
+    }
+  },
+  rjr: {
+    label: "Camel / Newport / Pall Mall (Reynolds American / RJR)",
+    group: "Cigarettes",
+    confidence: "medium",
+    confidenceLabel: "Medium confidence",
+    note: "Code sits on the pack bottom near the 'FSC' (Fire Safe Cigarette) marking: a letter for month, then a single digit for the year. Multiple independent community sources agree on this general scheme, though exact letter range varies slightly by source.",
+    fields: [
+      { id: "code", label: "Manufacturing code", type: "text", placeholder: "e.g. G3", hint: "Enter the code exactly as printed near the FSC marking." }
+    ],
+    decode(vals){
+      const parsed = parseLetterYearCode(vals.code);
+      if (!parsed) return { error: "Couldn't find a month letter (A–M, no I) next to a year digit in that code. Double-check it matches what's printed on the pack." };
+      const idx = LETTER_MONTH.indexOf(parsed.letter);
+      const { best, alt } = resolveYearFromLastDigit(parsed.yearDigit);
+      const date = new Date(Date.UTC(best, idx, 15)); // mid-month, since only month is known
+      const altDate = new Date(Date.UTC(alt, idx, 15));
+      return {
+        date,
+        altDate,
+        approxDay: true,
+        shelfLifeNote: "Community rule-of-thumb ranges from about 6 to 18 months from manufacture for peak freshness — no official RJR figure found.",
+        rangeMonths: [6, 18]
+      };
+    }
+  },
+  itg: {
+    label: "Winston / Kool / Salem (ITG Brands)",
+    group: "Cigarettes",
+    confidence: "unknown",
+    confidenceLabel: "Unknown format",
+    note: "No reliable public information on a date-code format was found for ITG Brands products. Only company/ownership history is documented online.",
+    fields: [],
+    decode(){ return { noDecode: true }; }
+  },
+  luckystrike: {
+    label: "Lucky Strike (British American Tobacco)",
+    group: "Cigarettes",
+    confidence: "unknown",
+    confidenceLabel: "Unknown format",
+    note: "No reliable public information on a date-code format or code location was found for Lucky Strike.",
+    fields: [],
+    decode(){ return { noDecode: true }; }
+  },
+  zyn: {
+    label: "ZYN (Swedish Match / PMI)",
+    group: "Nicotine Pouches",
+    confidence: "high",
+    confidenceLabel: "High confidence — no decoding needed",
+    note: "ZYN prints a plain, human-readable 'BEST BEFORE [date]' directly on the can bottom, confirmed consistently across sources including ZYN's own FAQ. There's also a separate QR code / batch number for authentication, not for dating. Just read the printed date on your can — no decoder needed.",
+    fields: [],
+    decode(){ return { noDecode: true, plainDate: true }; }
+  },
+  velo: {
+    label: "Velo (British American Tobacco)",
+    group: "Nicotine Pouches",
+    confidence: "low",
+    confidenceLabel: "Low–Medium confidence",
+    note: "An alphanumeric batch code on the can base is commonly described as 2-digit year + 3-digit day-of-year (YYDDD). This comes from a single blog source repeated by aggregator sites, so treat it as an educated guess. Velo cans often also print a plain best-before date — prefer that if present.",
+    fields: [
+      { id: "code", label: "Manufacturing code", type: "text", placeholder: "e.g. 24200", hint: "Enter the batch code exactly as printed on the can base." }
+    ],
+    decode(vals){
+      const parsed = parseYYDOYCode(vals.code);
+      if (!parsed) return { error: "Couldn't find a 5-digit year+day-of-year pattern in that code. Double-check it matches what's printed on the can." };
+      const year = 2000 + parsed.yy;
+      const date = dayOfYearToDate(year, parsed.doy);
+      return {
+        date,
+        shelfLifeNote: "Community guidance suggests subtracting roughly 12–14 months from a printed best-before date to estimate production — treat as approximate.",
+        rangeMonths: [12, 14]
+      };
+    }
+  },
+  rogue: {
+    label: "Rogue (Reynolds American)",
+    group: "Nicotine Pouches",
+    confidence: "high",
+    confidenceLabel: "High confidence — no decoding needed",
+    note: "Rogue cans display a plain 'MFG' or 'PD' (production date) directly — no coded decoder needed. Peak freshness is commonly cited as about 12 months from that printed date.",
+    fields: [],
+    decode(){ return { noDecode: true, plainDate: true }; }
+  },
+  whitefox: {
+    label: "White Fox",
+    group: "Nicotine Pouches",
+    confidence: "medium",
+    confidenceLabel: "Medium confidence — no decoding needed",
+    note: "White Fox cans print a plain best-before date (MM/YYYY) on the can bottom — no decoder needed. Based on a single source, so double-check the can itself.",
+    fields: [],
+    decode(){ return { noDecode: true, plainDate: true }; }
+  },
+  on_pouches: {
+    label: "on! (Altria / Helix)",
+    group: "Nicotine Pouches",
+    confidence: "unknown",
+    confidenceLabel: "Unknown format",
+    note: "No reliable coded-format information was found. General nicotine-pouch guidance (12–24 month shelf life) applies, but there's nothing brand-specific to decode.",
+    fields: [],
+    decode(){ return { noDecode: true }; }
+  },
+  lucy_fre: {
+    label: "Lucy / Fre",
+    group: "Nicotine Pouches",
+    confidence: "unknown",
+    confidenceLabel: "Unknown format",
+    note: "No brand-specific date-code information was found for these brands — only generic pouch shelf-life guidance (roughly 6–12 months) exists.",
+    fields: [],
+    decode(){ return { noDecode: true }; }
+  },
+  grizzly: {
+    label: "Grizzly / Kodiak / Hawken (American Snuff Co., a Reynolds American subsidiary)",
+    group: "Moist Snuff / Dip",
+    confidence: "medium",
+    confidenceLabel: "Medium confidence",
+    note: "The last two characters of the can's code are commonly described as a letter (month, A=Jan…M=Dec, skipping I) followed by a digit (year: 0=2010, 1=2011, … cycling every 10 years). This is corroborated across a couple of independent forum/video sources.",
+    fields: [
+      { id: "code", label: "Manufacturing code", type: "text", placeholder: "e.g. 1234567F4", hint: "Enter the whole code — only the last two characters (month letter + year digit) are used." }
+    ],
+    decode(vals){
+      const parsed = parseTrailingLetterYearCode(vals.code);
+      if (!parsed) return { error: "The last two characters should be a month letter (A–M, no I) followed by a year digit. Double-check the code matches what's printed on the can." };
+      const idx = LETTER_MONTH.indexOf(parsed.letter);
+      const { best, alt } = resolveYearFromLastDigit(parsed.yearDigit);
+      const date = new Date(Date.UTC(best, idx, 15));
+      const altDate = new Date(Date.UTC(alt, idx, 15));
+      return {
+        date,
+        altDate,
+        approxDay: true,
+        shelfLifeNote: "No specific manufacturer shelf-life figure was found. Moist snuff is generally used within a few months to about a year of production for best moisture and flavor.",
+        rangeMonths: [3, 12]
+      };
+    }
+  }
+};
+
+// --- UI wiring -----------------------------------------------------------
+
+const brandSelect = document.getElementById("brand");
+const fieldsDiv = document.getElementById("fields");
+const brandNote = document.getElementById("brandNote");
+const resultDiv = document.getElementById("result");
+const resultBody = document.getElementById("resultBody");
+
+const groups = {};
+Object.entries(BRANDS).forEach(([key, b]) => {
+  groups[b.group] = groups[b.group] || [];
+  groups[b.group].push(key);
+});
+
+Object.entries(groups).forEach(([groupName, keys]) => {
+  const og = document.createElement("optgroup");
+  og.label = groupName;
+  keys.forEach(k => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = BRANDS[k].label;
+    og.appendChild(opt);
+  });
+  brandSelect.appendChild(og);
+});
+
+function renderBrand(){
+  const key = brandSelect.value;
+  const b = BRANDS[key];
+  resultDiv.classList.remove("active");
+
+  brandNote.innerHTML = b.note;
+
+  fieldsDiv.innerHTML = "";
+  b.fields.forEach(f => {
+    const wrap = document.createElement("div");
+    const label = document.createElement("label");
+    label.textContent = f.label;
+    label.setAttribute("for", f.id);
+    const input = document.createElement("input");
+    input.type = f.type;
+    input.id = f.id;
+    if (f.min !== undefined) input.min = f.min;
+    if (f.max !== undefined) input.max = f.max;
+    if (f.placeholder) input.placeholder = f.placeholder;
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    if (f.hint){
+      const hint = document.createElement("div");
+      hint.className = "hint";
+      hint.textContent = f.hint;
+      wrap.appendChild(hint);
+    }
+    fieldsDiv.appendChild(wrap);
+  });
+}
+
+brandSelect.addEventListener("change", renderBrand);
+renderBrand();
+
+document.getElementById("calcBtn").addEventListener("click", () => {
+  const key = brandSelect.value;
+  const b = BRANDS[key];
+
+  if (b.fields.length === 0){
+    const r = b.decode();
+    resultBody.innerHTML = r.plainDate
+      ? `<div class="no-decode"><strong>No decoding available or needed.</strong><br>${b.note}</div>`
+      : `<div class="no-decode"><strong>No reliable public format found for this product.</strong><br>${b.note}<br><br>If you can find a printed "best before" or production date directly on the packaging, trust that over any code.</div>`;
+    resultDiv.classList.add("active");
+    return;
+  }
+
+  const vals = {};
+  let missing = false;
+  b.fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const v = el.value.trim();
+    if (v === ""){ missing = true; return; }
+    vals[f.id] = f.type === "number" ? Number(v) : v;
+  });
+
+  if (missing){
+    resultBody.innerHTML = `<div class="no-decode">Please fill in all fields above.</div>`;
+    resultDiv.classList.add("active");
+    return;
+  }
+
+  const r = b.decode(vals);
+
+  if (r.error){
+    resultBody.innerHTML = `<div class="no-decode">${r.error}</div>`;
+    resultDiv.classList.add("active");
+    return;
+  }
+
+  const dateStr = r.approxDay
+    ? `${MONTHS[r.date.getUTCMonth()]} ${r.date.getUTCFullYear()} <span class="hint">(exact day not encoded — month/year only)</span>`
+    : fmtDate(r.date);
+
+  let html = `<div class="hint">Estimated manufacture date</div>`;
+  html += `<div class="result-date">${dateStr}</div>`;
+
+  if (r.altDate){
+    const altStr = r.approxDay
+      ? `${MONTHS[r.altDate.getUTCMonth()]} ${r.altDate.getUTCFullYear()}`
+      : fmtDate(r.altDate);
+    html += `<div class="result-range">Year digit repeats every 10 years — if this pack could be old stock, it might instead be from <strong>${altStr}</strong>.</div>`;
+  }
+
+  if (r.rangeMonths){
+    const lo = addMonths(r.date, r.rangeMonths[0]);
+    const hi = addMonths(r.date, r.rangeMonths[1]);
+    html += `<div class="result-range"><strong>Suggested freshness window:</strong> roughly ${fmtDate(lo)} to ${fmtDate(hi)}.</div>`;
+    html += `<div class="hint">${r.shelfLifeNote}</div>`;
+  }
+
+  html += `<div class="disclaimer" style="margin-top:14px;">This is a best-effort estimate based on community-sourced, unofficial information. It is not provided or verified by the manufacturer.</div>`;
+
+  resultBody.innerHTML = html;
+  resultDiv.classList.add("active");
+});
+</script>
+</body>
+</html>
